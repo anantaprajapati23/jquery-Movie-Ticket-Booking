@@ -1,0 +1,90 @@
+[{
+  "m_image": "./img/m10.jpg",
+  "m_name": "Mardaani 3",
+  "language": "Hindi,English,Telugu",
+  "genre": "Action, Thriller, Crime",
+  "duration": "3h 30m",
+  "price" : "400",
+  "screen" : "Screen 1",
+  "capacity" : 150
+},
+{
+  "m_image": "./img/m12.jpg",
+  "m_name": "Dhurandhar",
+  "language": "Hindi,Tamil",
+  "genre": "Action, Thriller",
+  "duration": "1h 55m",
+  "price" : "200",
+  "screen" : "Screen 2",
+  "capacity" : 200
+},
+{
+  "m_image": "./img/m6.jpg",
+  "m_name": "Bhramashtra Part1: Shiva",
+  "language": "Hindi,Telugu,Tamil",
+  "genre": "Action, Thriller, Crime",
+  "duration": "2h 40m",
+  "price" : "250",
+  "screen" : "Screen 3",
+  "capacity" : 250
+},
+{
+  "m_image": "./img/m3.jpg",
+  "m_name": "Badla",
+  "language": "Hindi,Malayalam",
+  "genre": "Mystery, Thriller, Crime",
+  "duration": "2h 35m",
+  "price" : "450",
+  "screen" : "Screen 2",
+  "capacity" : 200
+},
+{
+  "m_image": "./img/m4.jpg",
+  "m_name": "Kalki 2898 AD",
+  "language": "Hindi,English",
+  "genre": "Sci-Fi, Action, Fantasy",
+  "duration": "1h 59m",
+  "price" : "400",
+  "screen" : "Screen 3",
+  "capacity" : 250
+},
+{
+  "m_image": "./img/m7.jpg",
+  "m_name": "Baaghi 3",
+  "language": "Hindi,English,Tamil",
+  "genre": "Action, Thriller",
+  "duration": "2h 30m",
+  "price" : "150",
+  "screen" : "Screen 1",
+  "capacity" : 150
+},
+{
+  "m_image": "./img/m8.jpg",
+  "m_name": "Munna Michael",
+  "language": "Hindi",
+  "genre": "Action, Music, Drama",
+  "duration": "3h 10m",
+  "price" : "200",
+  "screen" : "Screen 3",
+  "capacity" : 250
+},
+{
+  "m_image": "./img/m9.jpg",
+  "m_name": "Kahani",
+  "language": "Hindi,English,Telugu",
+  "genre": "Mystery, Thriller",
+  "duration": "2h 30m",
+  "price" : "250",
+  "screen" : "Screen 2",
+  "capacity" : 200
+},
+{
+  "m_image": "./img/m2.jpg",
+  "m_name": "Raazi",
+  "language": "Hindi,Tamil",
+  "genre": "Spy Thriller, Drama, History",
+  "duration": "1h 55m",
+  "price" : "200",
+  "screen" : "Screen 1",
+  "capacity" : 150
+}]

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Hub</title>
+    <link rel="stylesheet" href="../bootstrap.min.css">
+    <script src="../jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $.getJSON("movie.json", function(mdata){
+                $.each(mdata,function(i,mobj){
+                    var str = `<div class="col-3 card m-2 p-2 text-center">
+                        <img src="${mobj.m_image}" alt="not found" id="mimg">
+                        <h4>${mobj.m_name}</h4>
+                        <p>${mobj.language}</p>
+                        <p>${mobj.genre}</p>
+                        <p>${mobj.duration}</p>
+                        <button class="btn btn-success booknow" id="${mobj.m_name}">Book Now</button>
+                    </div>`
+                    $(".row").append(str)
+                    
+                })
+            })
+
+            $(document).on("click",".booknow",function(){
+                var mnm = $(this).attr("id")
+                $.getJSON("movie.json", function(mdata){
+                    $.each(mdata,function(i,mobj){
+                        if(mobj.m_name == mnm){
+                            var str = `
+                                <h4>${mobj.m_name}</h4>
+                                <p>${mobj.screen}</p>
+                                <p>Price : <span id="ticketprice">${mobj.price}</span></p>
+                            `
+                            $(".seat").append(str)
+                        
+                            for(j = 1; j <= mobj.capacity; j++){
+                                $(".seat").append(`<button class="btn btn-outline-secondary btnseat my-2 mx-2" style="width: 50px;"> ${j} </button>`)
+                            }
+                            $(".seat").append(`<br><br><button class="btn btn-secondary w-25 bticket" > Confirm Ticket </button>`)
+                            $(".row").slideUp(1000)
+                        }
+                    })
+                })
+            })
+
+            cnt = 0
+            txtseat = ""
+
+            $(document).on("click",".btnseat",function(){ 
+                $(this).addClass("btn-secondary")
+                $(this).removeClass("btn-outline-secondary")
+                $(this).attr("disabled",1)
+                cnt = cnt + 1
+                txtseat = txtseat + " " + $(this).text() 
+            })
+
+            $(document).on("click",".bticket",function(){ 
+                $(".btnseat").wrapAll("<div id='seat'></div>")
+                $("#seat").slideUp(1000)
+                 p = parseInt($("#ticketprice").text())
+                total = cnt * p
+                $(this).before(`<p> Selected Seats: ${txtseat}</p> <p>Total Price: ${total}</p> <br> <button class="btn my-2 btn-secondary w-25 payment" > Proceed to Payment </button> <br>`)
+                $(".bticket").hide()
+            })
+
+            $(document).on("click",".payment",function(){
+                
+                $(this).before(`<p>Select Payment Method</p>
+                <input type="radio" name="payment" value = "upi" id=""> UPI <br>
+                <input type="radio" name="payment" value = "db" id=""> Debit Card <br>
+                <input type="radio" name="payment" value = "cd" id=""> Credit card <br> `)
+                $(".payment").hide()
+                $(".bticket").hide()
+                $(".seat").append(`<br><br><button class="btn btn-secondary w-25 proceed" > Proceed to Book Ticket </button>`)
+            })
+            $(document).on("click",".proceed",function(){
+                alert("Ticket Booked Successfully!!")
+                location.href = "index.html"
+            })
+        })
+        
+    </script>
+    <style>
+        body{
+            background-color: #0f172a;
+            color: white;
+            font-family: Cambria;
+        }
+        .nav{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #mimg{
+            height: 350px;
+            width: 100%;
+        }
+        .col{
+            background-color: #dddddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <nav class="nav mt-3">
+            <img src="img/logo_.png" alt="not found" style="width: 200px; height: 70px;">
+           
+            <div class="input-group ms-3    " style="width: 700px; height: 40px;">
+                <input type="search" class="form-control" placeholder="Search">
+                <button class="btn btn-outline-light" > Search </button>
+            </div>
+
+            <a href="login.html"> <button class="btn btn-outline-light login" style="width: 100px;"> Log In  </button></a>
+            <a href="signin.html"><button class="btn btn-outline-light signup" style="width: 100px;"> Sign Up</button></a>
+        </nav>
+    </div>
+    <div class="container">
+        <div class="d-flex justify-content-center">
+            <img src="./img/main.jpg" alt="not found" class="w-75 mt-3">
+        </div>
+        <br>
+        <h2>Recommended Movies!!</h2>
+        <hr>
+
+        <div class="row justify-content-center">
+        
+        </div>
+        <div class="seat">
+
+        </div>
+
+        <div class="payment">
+            
+        </div>
+    </div>
+    <footer class="text-white-50 mt-5 mb-3 me-4 " align="right">
+        <small>Copyright 2026 &copy; Bigtree Entertainment Pvt. All rights reserved.</small>
+    </footer>
+</body>
+</html>

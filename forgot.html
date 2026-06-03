@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link rel="stylesheet" href="../bootstrap.min.css">
+    <script src="../jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $("#user").keyup(function(){
+                var user = $(this).val()
+                var pat = /^[a-z0-9]+@[a-z]+\.[a-z]{2,}$/
+
+                if(!pat.test(user)){
+                    $(this).css("border","solid red 2px")
+                }else{
+                    $(this).css("border","solid red 0px")
+                }
+            })            
+            $(".login").click(function(){
+                var email = $("#user").val()
+                var flag = 1
+                
+                if(email == "" && pass == ""){
+                    alert("Email can not be empty")
+                    return
+                }else{
+                    $.getJSON("user.json",function(udata){
+                        $.each(udata,function(i,uobj){
+                            if(email == uobj.user){
+                                flag = 0
+                                location.href = "index.html"
+                            }                         
+                        })
+                        if(flag == 1){
+                            alert("User Id didn't match!!")
+                        }
+                    })
+                }
+            })
+        })
+    </script>
+    <style>
+        body{
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a;
+            color: white;
+            font-family: Cambria;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid ">
+        <nav class="nav mt-3">
+            <img src="img/logo_.png" alt="not found" style="width: 200px; height: 70px;">
+           
+            <div class="input-group " style="width: 700px; height: 40px; margin-left: 550px; margin-top: 10px;">
+                <input type="search" class="form-control" placeholder="Search">
+                <button class="btn btn-outline-light" > Search </button>
+            </div>
+        </nav>
+        <div class="row justify-content-center" >
+            <div class="p-4" style="background-color: #233663; width: 450px; margin-top: 100px; border-radius: 30px; box-shadow: 4px 4px 10px rgb(71, 71, 71);">
+                <h2 class="p-2" align="center"> Forgot Password</h2>
+                <label for="user" class="label-control p-3"> User Name : </label>
+                <input type="email" name="" id="user" class="form-control" placeholder="enter email id">
+                
+                <center><button class="btn w-75 text-light confirm m-3" style="background-color:#0f172a;"> Confirm</button><br><br>
+                    <p>Continue to LogIn? <a href="login.html"> Click Here!! </a></p>
+                </center>
+            </div>
+        </div>
+        <footer class="text-white-50" align="right" style="margin-top: 150px;">
+            <small> Copyright 2026 &copy; Bigtree Entertainment Pvt. All rights reserved. </small>
+        </footer>
+    </div>
+</body>
+</html>
